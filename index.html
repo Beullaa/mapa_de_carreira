@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isabella Dias Moura — Currículo</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg: #f7f5f1;
+  --panel: #ffffff;
+  --line: #e2ddd3;
+  --accent: #8a5a3b;
+  --accent-soft: #f1e6da;
+  --text: #2c2a26;
+  --text-dim: #5c574e;
+  --text-faint: #948c7e;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+
+body{
+  background: var(--bg);
+  color: var(--text);
+  font-family:'Source Sans 3', sans-serif;
+  line-height:1.65;
+  font-size:16px;
+}
+
+.serif{font-family:'Lora', serif;}
+
+a{color:inherit;}
+
+.wrap{max-width:880px; margin:0 auto; padding:0 28px;}
+
+/* ---------- Header ---------- */
+header{
+  background:var(--panel);
+  border-bottom:1px solid var(--line);
+  padding:48px 0 36px;
+}
+.header-inner{
+  display:flex;
+  gap:32px;
+  align-items:center;
+}
+.photo{
+  width:128px; height:128px;
+  border-radius:50%;
+  overflow:hidden;
+  border:3px solid var(--accent-soft);
+  flex-shrink:0;
+}
+.photo img{width:100%; height:100%; object-fit:cover;}
+
+h1{
+  font-family:'Lora', serif;
+  font-size:32px;
+  font-weight:700;
+  color:var(--text);
+  margin-bottom:6px;
+}
+.subtitle{
+  font-size:16.5px;
+  color:var(--accent);
+  font-weight:600;
+  margin-bottom:14px;
+}
+.contact-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 20px;
+  font-size:14px;
+  color:var(--text-dim);
+}
+.contact-list a{
+  text-decoration:underline;
+  text-decoration-color:var(--line);
+  text-underline-offset:3px;
+}
+.contact-list a:hover{
+  color:var(--accent);
+  text-decoration-color:var(--accent);
+}
+
+.download-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:18px;
+  background:var(--accent);
+  color:#fff;
+  font-weight:600;
+  font-size:14.5px;
+  padding:10px 20px;
+  border-radius:5px;
+  text-decoration:none;
+}
+.download-btn svg{width:16px; height:16px;}
+.download-btn:hover{background:#74492f;}
+
+/* ---------- Sections ---------- */
+section{padding:38px 0;}
+section + section{border-top:1px solid var(--line);}
+
+h2{
+  font-family:'Lora', serif;
+  font-size:21px;
+  font-weight:600;
+  color:var(--accent);
+  margin-bottom:18px;
+  padding-bottom:8px;
+  border-bottom:2px solid var(--accent-soft);
+}
+
+.lead{
+  font-size:16px;
+  color:var(--text-dim);
+  max-width:680px;
+  margin-bottom:18px;
+}
+
+.objective{
+  background:var(--accent-soft);
+  border-left:3px solid var(--accent);
+  padding:14px 18px;
+  border-radius:4px;
+  font-size:15px;
+  color:var(--text);
+  max-width:680px;
+}
+
+/* ---------- Career path ---------- */
+.path{
+  list-style:none;
+}
+.path-item{
+  position:relative;
+  padding-left:26px;
+  padding-bottom:26px;
+  border-left:2px solid var(--line);
+  margin-left:6px;
+}
+.path-item:last-child{
+  padding-bottom:0;
+  border-left:2px solid transparent;
+}
+.path-item::before{
+  content:'';
+  position:absolute;
+  left:-7px; top:2px;
+  width:12px; height:12px;
+  border-radius:50%;
+  background:var(--panel);
+  border:2px solid var(--accent);
+}
+.path-item.future::before{
+  border-style:dashed;
+  border-color:var(--text-faint);
+}
+.path-label{
+  font-size:12.5px;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--text-faint);
+  margin-bottom:3px;
+}
+.path-item h3{
+  font-size:17px;
+  font-weight:600;
+  margin-bottom:6px;
+}
+.path-item p{
+  font-size:14.5px;
+  color:var(--text-dim);
+  max-width:600px;
+  margin-bottom:10px;
+}
+.tag-row{display:flex; flex-wrap:wrap; gap:7px;}
+.tag{
+  font-size:12.5px;
+  padding:4px 10px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  color:var(--text-dim);
+}
+
+/* ---------- Experience ---------- */
+.job{
+  margin-bottom:24px;
+}
+.job:last-child{margin-bottom:0;}
+.job-top{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px 16px;
+  margin-bottom:3px;
+}
+.job-co{font-size:16.5px; font-weight:700;}
+.job-date{font-size:13px; color:var(--text-faint);}
+.job-role{
+  font-size:14px;
+  color:var(--accent);
+  font-weight:600;
+  margin-bottom:6px;
+}
+.job-desc{font-size:14.5px; color:var(--text-dim); max-width:620px;}
+
+/* ---------- Two column: skills / education / languages ---------- */
+.grid2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:20px 22px;
+}
+.card h3{
+  font-size:14px;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--accent);
+  margin-bottom:14px;
+}
+.skill-list{list-style:none;}
+.skill-list li{
+  font-size:14.5px;
+  color:var(--text-dim);
+  padding:6px 0;
+  border-bottom:1px dashed var(--line);
+}
+.skill-list li:last-child{border-bottom:none;}
+.skill-list b{color:var(--text);}
+
+.edu-entry{margin-bottom:14px;}
+.edu-entry:last-child{margin-bottom:0;}
+.edu-entry .school{font-weight:700; font-size:14.5px;}
+.edu-entry .course{font-size:13.5px; color:var(--text-dim);}
+.edu-entry .date{font-size:12.5px; color:var(--text-faint);}
+
+.lang-entry{
+  display:flex; justify-content:space-between;
+  font-size:14.5px; padding:6px 0; border-bottom:1px dashed var(--line);
+}
+.lang-entry:last-child{border-bottom:none;}
+.lang-entry span:last-child{color:var(--text-faint); font-size:13px;}
+
+/* ---------- Footer ---------- */
+footer{
+  padding:30px 0 50px;
+  text-align:center;
+  font-size:13px;
+  color:var(--text-faint);
+}
+
+/* ---------- Responsive ---------- */
+@media(max-width:680px){
+  .header-inner{flex-direction:column; text-align:center;}
+  .contact-list{justify-content:center;}
+  .grid2{grid-template-columns:1fr;}
+  h1{font-size:27px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="header-inner">
+      <div class="photo"><img src="foto.png" alt="Isabella Dias Moura"></div>
+      <div>
+        <h1>Isabella Dias Moura</h1>
+        <div class="subtitle">Estudante de Análise e Desenvolvimento de Sistemas</div>
+        <div class="contact-list">
+          <a href="mailto:isabella.dm31@gmail.com">isabella.dm31@gmail.com</a>
+          <a href="https://github.com/Beullaa" target="_blank" rel="noopener">github.com/Beullaa</a>
+          <a href="https://www.linkedin.com/in/isabella-dias-moura-ab4207265" target="_blank" rel="noopener">linkedin.com/in/isabella-dias-moura</a>
+          <span>São Paulo, SP</span>
+        </div>
+        <a class="download-btn" href="Curriculo_Isabella_Dias_Moura.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          Ver currículo completo
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Perfil</h2>
+    <p class="lead">
+      Em transição de carreira para tecnologia, com experiência prática em rotinas administrativas, atendimento e organização de processos. Atualmente construindo base em Front-End (HTML, CSS, JavaScript, React.js) através da PUCRS e de cursos técnicos complementares.
+    </p>
+    <div class="objective">
+      <b>Objetivo:</b> desenvolver carreira em tecnologia com ênfase em automação industrial, sistemas automatizados e inovação.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Mapa de Carreira</h2>
+    <ul class="path">
+
+      <li class="path-item">
+        <div class="path-label">Concluído</div>
+        <h3>Fundamentos de Desenvolvimento Web</h3>
+        <p>Base em lógica de programação e Front-End construída através do Instituto Proa e do IOS.</p>
+        <div class="tag-row">
+          <span class="tag">HTML & CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">React.js</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Excel & análise de dados</span>
+        </div>
+      </li>
+
+      <li class="path-item">
+        <div class="path-label">Em andamento</div>
+        <h3>Desenvolvedora Júnior</h3>
+        <p>Conciliando a graduação com a rotina administrativa no C6 Bank, aplicando organização e atenção a processos ao aprendizado de programação.</p>
+        <div class="tag-row">
+          <span class="tag">Git e GitHub</span>
+          <span class="tag">Lógica de automação</span>
+          <span class="tag">APIs</span>
+          <span class="tag">Banco de dados</span>
+        </div>
+      </li>
+
+      <li class="path-item future">
+        <div class="path-label">Próximo passo</div>
+        <h3>Especialista em Sistemas Automatizados</h3>
+        <p>Direcionar a carreira para automação industrial, conectando desenvolvimento de software a processos e linhas de produção.</p>
+        <div class="tag-row">
+          <span class="tag">Automação industrial</span>
+          <span class="tag">CLPs / PLCs</span>
+          <span class="tag">IoT</span>
+          <span class="tag">Python</span>
+        </div>
+      </li>
+
+      <li class="path-item future">
+        <div class="path-label">Horizonte</div>
+        <h3>Liderança Técnica em Automação</h3>
+        <p>Atuar em projetos de inovação unindo software e automação de processos, orientando equipes.</p>
+        <div class="tag-row">
+          <span class="tag">Arquitetura de sistemas</span>
+          <span class="tag">Gestão de projetos</span>
+          <span class="tag">Indústria 4.0</span>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Competências</h2>
+    <div class="grid2">
+
+      <div class="card">
+        <h3>Conhecimentos Técnicos</h3>
+        <ul class="skill-list">
+          <li><b>Front-End</b> — HTML, CSS, JavaScript, React.js</li>
+          <li><b>Dados</b> — SQL, análise de dados</li>
+          <li><b>Pacote Office</b> — Excel, PowerPoint, Word</li>
+          <li><b>Versionamento</b> — Git</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Idiomas</h3>
+        <div class="lang-entry"><span>Português</span><span>Nativo</span></div>
+        <div class="lang-entry"><span>Inglês</span><span>Intermediário</span></div>
+        <div class="lang-entry"><span>Espanhol</span><span>Intermediário</span></div>
+      </div>
+  </div>
+</section>
+
+<footer>
+  Isabella Dias Moura · São Paulo, SP
+</footer>
+
+</body>
+</html>
